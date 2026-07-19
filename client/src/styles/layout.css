@@ -1,0 +1,83 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Arial,sans-serif;
+}
+
+html,
+body,
+#root{
+    width:100%;
+    height:100%;
+}
+
+.app{
+    display:flex;
+    flex-direction:column;
+    height:100vh;
+}
+
+.header{
+    height:90px;
+    padding:15px 25px;
+    background:#0d47a1;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header h1{
+    margin-bottom:5px;
+}
+
+.header-stats{
+    display:flex;
+    gap:40px;
+    text-align:center;
+}
+
+.main-layout{
+    flex:1;
+    display:flex;
+}
+
+.sidebar{
+    width:250px;
+    background:#ececec;
+    padding:15px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.sidebar button{
+    padding:12px;
+    text-align:left;
+    cursor:pointer;
+    border:none;
+    background:white;
+    border-radius:4px;
+}
+
+.sidebar button.active{
+    background:#1976d2;
+    color:white;
+}
+
+.content{
+    flex:1;
+    padding:30px;
+    overflow:auto;
+}
+
+.statusbar{
+    height:35px;
+    background:#263238;
+    color:white;
+    display:flex;
+    align-items:center;
+    padding:0 15px;
+    font-size:14px;
+}
