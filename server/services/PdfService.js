@@ -373,85 +373,188 @@
 
                 static drawHeader(pdf, paper) {
 
+                    // -------------------------------------------------
+                    // Banner
+                    // -------------------------------------------------
+
                     if (fs.existsSync(HEADER_IMAGE)) {
+
+                        const bannerWidth = 525;
+                        const bannerX = (pdf.page.width - bannerWidth) / 2;
 
                         pdf.image(
                             HEADER_IMAGE,
-                            20,
+                            bannerX,
                             20,
                             {
-                                width: 555
+                                width: bannerWidth
                             }
                         );
 
-                        pdf.y = 175;
-
+                        pdf.y = 165;
                     }
-                    else {
+
+                    // -------------------------------------------------
+                    // Paper Code
+                    // -------------------------------------------------
+
+                    pdf.y = 205;
+
+                    pdf
+                        .font("CG-Bold")
+                        .fontSize(11)
+                        .text(
+                            `Paper Code : ${paper.paperCode}`,
+                            40,
+                            pdf.y,
+                            {
+                                width: 515,
+                                align: "right"
+                            }
+                        );
+
+                    pdf.moveDown(0.8);
+
+                    // -------------------------------------------------
+                    // Candidate Instructions Box
+                    // -------------------------------------------------
+
+                    const width = 535;
+                    const left = (pdf.page.width - width) / 2;
+
+                    const boxTop = pdf.y;
+                    const boxHeight = 175;
+
+                    pdf.lineWidth(0.6);
+                    pdf
+                        .rect(left, boxTop, width, boxHeight)
+                        .stroke();
+
+                    pdf
+                        .font("CG-Bold")
+                        .fontSize(11)
+                        .fillColor("#0B2C6B")
+                        .text(
+                            "CANDIDATE INSTRUCTIONS",
+                            left,
+                            boxTop + 6,
+                            {
+                                width,
+                                align: "center"
+                            }
+                        );
+
+                    pdf.fillColor("black");
+
+                    pdf
+                        .moveTo(left, boxTop + 22)
+                        .lineTo(left + width, boxTop + 22)
+                        .stroke();
+
+                    const instructions = [
+
+                        "1. Read each question carefully before answering.",
+
+                        "2. Attempt all questions.",
+
+                        "3. Tick (✓) only one option for each Objective and True/False question.",
+
+                        "4. Write descriptive answers clearly and legibly in the space provided.",
+
+                        "5. No overwriting or use of correction fluid is permitted.",
+
+                        "6. Mobile phones, reference material and discussion with others are prohibited.",
+
+                        "7. Any unfair means will lead to disqualification of the assessment.",
+
+                        "8. Submit the question paper and answer sheet to the invigilator after completion."
+
+                    ];
+
+                    pdf
+                        .font("CG")
+                        .fontSize(10);
+
+                    let y = boxTop + 30;
+
+                    instructions.forEach(line => {
+
+                        pdf.text(
+                            line,
+                            left + 15,
+                            y,
+                            {
+                                width: width - 30
+                            }
+                        );
+
+                        y += 17;
+                    });
+
+                    pdf.y = boxTop + boxHeight + 8;
+                }
+                static drawAnswerKeyHeader(pdf, paper) {
+
+                    if (fs.existsSync(HEADER_IMAGE)) {
+
+                        const bannerWidth = 535;
+                        const bannerX = (pdf.page.width - bannerWidth) / 2;
+
+                        pdf.image(
+                            HEADER_IMAGE,
+                            bannerX,
+                            20,
+                            {
+                                width: bannerWidth
+                            }
+                        );
+
+                        pdf.y = 205;
+
+                    } else {
 
                         pdf
                             .font("CG-Bold")
                             .fontSize(18)
-                            .text(
-                                "QUESTION PAPER",
-                                {
-                                    align: "center"
-                                }
-                            );
+                            .text("ANSWER KEY", {
+                                align: "center"
+                            });
 
                         pdf.moveDown();
-
                     }
 
                     pdf
-                        .font("CG")
+                        .font("CG-Bold")
                         .fontSize(11)
                         .text(
-                            `Paper Code : ${paper.paperCode}`
+                            `Paper Code : ${paper.paperCode}`,
+                            40,
+                            pdf.y,
+                            {
+                                width: 515,
+                                align: "right"
+                            }
                         );
 
-                    pdf.moveDown(0.5);
+                    pdf.moveDown(0.8);
 
-                    pdf.text(
-                        "Employee Name : _________________________________"
-                    );
+                    pdf
+                        .font("CG-Bold")
+                        .fontSize(18)
+                        .text(
+                            "ANSWER KEY",
+                            {
+                                align: "center"
+                            }
+                        );
 
-                    pdf.text(
-                        "Employee Code : _________________________________"
-                    );
-
-                    pdf.text(
-                        "Department : ____________________________________"
-                    );
-
-                    pdf.text(
-                        "Date : __________________________________________"
-                    );
-
-                    pdf.moveDown();
+                    pdf.moveDown(0.4);
 
                     pdf
                         .moveTo(40, pdf.y)
                         .lineTo(555, pdf.y)
                         .stroke();
 
-                    pdf.moveDown();
-
-                }
-                static drawAnswerKeyHeader(pdf, paper) {
-                    if (fs.existsSync(HEADER_IMAGE)) {
-                        pdf.image(HEADER_IMAGE, 20, 20, { width: 555 });
-                        pdf.y = 175;
-                    } else {
-                        pdf.font("CG-Bold").fontSize(18).text("ANSWER KEY", { align: "center" });
-                        pdf.moveDown();
-                    }
-
-                    pdf.font("CG-Bold").fontSize(14).text("ANSWER KEY", { align: "center" });
-                    pdf.moveDown(0.5);
-                    pdf.font("CG").fontSize(11).text(`Paper Code : ${paper.paperCode}`);
-                    pdf.moveDown(0.5);
-                    pdf.moveTo(40, pdf.y).lineTo(555, pdf.y).stroke();
                     pdf.moveDown();
                 }
 // Continues in Part 4
@@ -679,19 +782,9 @@
                         120
                     );
 
-                    // 2. Log to track cursor boundaries and catch duplication leaks
-                    console.log(
-                        "Q", number,
-                        "| Post-Box y:", pdf.y,
-                        "| Document Page Count:", pdf.bufferedPageRange().count
-                    );
 
                     // 3. Safe spacing: Only advance cursor if we are not at risk of blowing past margins
-                    const bottomMargin = 60;
-                    const pageHeight = pdf.page.height;
-                    if (pdf.y + 25 < pageHeight - bottomMargin) {
-                        pdf.moveDown(1.5);
-                    }
+                    pdf.moveDown();
 
                 }
 
@@ -720,34 +813,30 @@
 
                     const range = pdf.bufferedPageRange();
 
-                    for (let i = 0; i < range.count; i++) {
+                    for (let i = range.start; i < range.start + range.count; i++) {
 
                         pdf.switchToPage(i);
 
-                        pdf.font("CG");
+                        const oldBottom = pdf.page.margins.bottom;
+                        pdf.page.margins.bottom = 0;
 
-                        pdf.fontSize(9);
+                        pdf
+                            .font("CG")
+                            .fontSize(9)
+                            .text(
+                                `Page ${i + 1} of ${range.count}`,
+                                40,
+                                pdf.page.height - 30,
+                                {
+                                    width: 515,
+                                    align: "right",
+                                    lineBreak: false,
+                                    continued: false
+                                }
+                            );
 
-                        pdf.text(
-
-                            `Page ${i + 1} of ${range.count}`,
-
-                            40,
-
-                            800,
-
-                            {
-
-                                width: 515,
-
-                                align: "right"
-
-                            }
-
-                        );
-
+                        pdf.page.margins.bottom = oldBottom;
                     }
-
                 }
 
 // Continues in Part 6
@@ -1351,60 +1440,6 @@
                         title
 
                     );
-
-                }
-
-                // =====================================================
-                // END OF PAGE CHECK
-                // =====================================================
-
-                static hasEnoughSpace(
-
-                    pdf,
-
-                    requiredHeight
-
-                ) {
-
-                    const available =
-
-                        pdf.page.height -
-
-                        pdf.page.margins.bottom -
-
-                        pdf.y;
-
-                    return available >= requiredHeight;
-
-                }
-
-                // =====================================================
-                // FORCE PAGE IF REQUIRED
-                // =====================================================
-
-                static ensureSpace(
-
-                    pdf,
-
-                    requiredHeight
-
-                ) {
-
-                    if (
-
-                        !this.hasEnoughSpace(
-
-                            pdf,
-
-                            requiredHeight
-
-                        )
-
-                    ) {
-
-                        pdf.addPage();
-
-                    }
 
                 }
 

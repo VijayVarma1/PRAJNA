@@ -9,6 +9,11 @@ class PaperGeneratorService {
     static database = null;
 
     static usage = new Map();
+    // =====================================================
+// ANALYTICS
+// =====================================================
+
+    static analytics = null;
 
     // =====================================================
     // GENERATE
@@ -21,6 +26,8 @@ class PaperGeneratorService {
         this.database = QuestionService.getAll();
 
         this.initializeUsage();
+
+        this.initializeAnalytics(config);
 
         const papers = [];
 
@@ -48,7 +55,15 @@ class PaperGeneratorService {
 
         }
 
-        return papers;
+        return {
+
+            papers,
+
+            analytics:
+
+                this.getAnalytics()
+
+        };
 
     }
 
@@ -250,14 +265,22 @@ class PaperGeneratorService {
         );
 
         paper.questions.push({
+
             ...question,
+
             questionType
+
         });
 
-        console.log("====================================");
-        console.log("QUESTION TYPE:", questionType);
-        console.log(JSON.stringify(question, null, 2));
-        console.log("====================================");
+        this.updateAnalytics(
+
+            question,
+
+            questionType,
+
+            section.marks
+
+        );
 
         paper.answerKey.push({
 
@@ -767,6 +790,145 @@ static generatePaperCode(
 
 }
 
+// =====================================================
+// INITIALIZE ANALYTICS
+// =====================================================
+
+    static initializeAnalytics(config) {
+
+        this.analytics = {
+
+            papersGenerated:
+                Number(config.numberOfPapers),
+
+            totalQuestions:0,
+
+            totalMarks:0,
+
+            questionTypes:{
+
+                objective:0,
+
+                trueFalse:0,
+
+                descriptive:0
+
+            },
+
+            difficulty:{
+
+                level1:0,
+
+                level2:0,
+
+                level3:0
+
+            },
+
+            procedures:{}
+
+        };
+
+    }
+
+    // =====================================================
+// UPDATE ANALYTICS
+// =====================================================
+
+// =====================================================
+// GET ANALYTICS
+// =====================================================
+
+static getAnalytics(){
+
+    return {
+
+        ...this.analytics,
+
+        averageQuestionsPerPaper:
+
+            this.analytics.papersGenerated
+                ? this.analytics.totalQuestions /
+                this.analytics.papersGenerated
+                : 0,
+
+        averageMarksPerPaper:
+
+            this.analytics.papersGenerated
+                ? this.analytics.totalMarks /
+                this.analytics.papersGenerated
+                : 0
+
+    };
+
+}
+
+    static updateAnalytics(
+
+        question,
+
+        questionType,
+
+        marks
+
+    ) {
+
+        this.analytics.totalQuestions++;
+
+        this.analytics.totalMarks += Number(marks);
+
+        if (questionType === "objective") {
+
+            this.analytics.questionTypes.objective++;
+
+        } else if (questionType === "truefalse") {
+
+            this.analytics.questionTypes.trueFalse++;
+
+        } else {
+
+            this.analytics.questionTypes.descriptive++;
+
+        }
+
+        const level =
+
+            this.normalizeDifficulty(
+                question.Difficulty
+            );
+
+        if (level === 1) {
+
+            this.analytics.difficulty.level1++;
+
+        }
+
+        if (level === 2) {
+
+            this.analytics.difficulty.level2++;
+
+        }
+
+        if (level === 3) {
+
+            this.analytics.difficulty.level3++;
+
+        }
+
+        const procedure =
+            (
+                question["Safety Procedure"] ||
+                question["Procedure"] ||
+                ""
+            ).trim();
+
+        if (procedure) {
+
+            this.analytics.procedures[procedure] =
+                (this.analytics.procedures[procedure] || 0) + 1;
+
+        }
+    }
 // =====================================================
 // SHUFFLE
 // =====================================================

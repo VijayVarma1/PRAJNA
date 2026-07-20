@@ -1,6 +1,12 @@
 import { useMemo, useState } from "react";
 
-function GenerateQuestionPapers({ database }) {
+function GenerateQuestionPapers({
+
+                                    database,
+
+                                    setGeneratedAnalytics
+
+                                }) {
 
     const meta = database.meta;
 
@@ -114,29 +120,43 @@ function GenerateQuestionPapers({ database }) {
 
             if (!response.ok) {
 
-                throw new Error("Failed to generate question papers.");
+                throw new Error(
+
+                    "Failed to generate question papers."
+
+                );
 
             }
 
-            const blob = await response.blob();
+            const result = await response.json();
 
-            const url = window.URL.createObjectURL(blob);
+            const {
 
-            const link = document.createElement("a");
+                jobId,
 
-            link.href = url;
+                analytics
 
-            link.download = "QuestionPapers.zip";
+            } = result.data;
 
-            document.body.appendChild(link);
+            setGeneratedAnalytics(
 
-            link.click();
+                analytics
 
-            link.remove();
+            );
 
-            window.URL.revokeObjectURL(url);
+            window.open(
 
-            alert("Question papers generated successfully.");
+                `http://localhost:3000/api/questions/download/${jobId}`,
+
+                "_blank"
+
+            );
+
+            alert(
+
+                "Question papers generated successfully."
+
+            );
 
         }
 

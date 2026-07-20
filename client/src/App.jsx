@@ -6,7 +6,7 @@ import StatusBar from "./components/StatusBar";
 
 import UploadQuestionBank from "./pages/UploadQuestionBank";
 import GenerateQuestionPapers from "./pages/GenerateQuestionPapers";
-import Preview from "./pages/Preview";
+import Analytics from "./pages/Analytics";
 
 import "./styles/layout.css";
 
@@ -34,12 +34,14 @@ function App() {
     };
 
     const [database, setDatabase] = useState(emptyDatabase);
+    const [generatedAnalytics, setGeneratedAnalytics] = useState(null);
 
     const [activePage, setActivePage] = useState("upload");
 
     useEffect(() => {
 
-        loadQuestions();
+        // Do nothing on startup.
+        // Wait until the user uploads a Question Bank.
 
     }, []);
 
@@ -108,16 +110,18 @@ function App() {
 
                         <GenerateQuestionPapers
                             database={database}
+                            setGeneratedAnalytics={setGeneratedAnalytics}
                         />
 
                     }
 
                     {
 
-                        activePage === "preview" &&
+                        activePage === "analytics" &&
 
-                        <Preview
+                        <Analytics
                             database={database}
+                            generatedAnalytics={generatedAnalytics}
                         />
 
                     }

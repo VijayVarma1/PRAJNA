@@ -604,7 +604,7 @@ C:.
 |       +---pages
 |       |       GenerateQuestionPapers.jsx
 |       |       Generator.jsx
-|       |       Preview.jsx
+|       |       Analytics.jsx
 |       |       UploadQuestionBank.jsx
 |       |       
 |       \---styles

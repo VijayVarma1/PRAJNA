@@ -24,6 +24,11 @@ router.post(
     QuestionController.generate
 );
 
+router.get(
+    "/download/:jobId",
+    QuestionController.download
+);
+
 // =========================================
 
 module.exports = router;

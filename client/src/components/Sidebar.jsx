@@ -19,10 +19,10 @@ function Sidebar({ activePage, setActivePage }) {
             </button>
 
             <button
-                className={activePage === "preview" ? "active" : ""}
-                onClick={() => setActivePage("preview")}
+
+                onClick={() => setActivePage("analytics")}
             >
-                👁 Preview
+                📊 Analytics
             </button>
 
         </aside>
