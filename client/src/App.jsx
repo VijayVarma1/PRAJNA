@@ -100,6 +100,7 @@ function App() {
 
                         <UploadQuestionBank
                             refreshDatabase={loadQuestions}
+                            database={database}
                         />
 
                     }

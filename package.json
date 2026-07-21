@@ -1,4 +1,64 @@
 {
-  "name": "clean-sonaalu1",
-  "private": true
+  "name": "prajna",
+  "productName": "PRAJNA",
+  "version": "1.0.0",
+  "description": "PRAJNA - Universal Question Paper Generator",
+  "private": true,
+  "author": "Vijay Kum Verma",
+  "license": "UNLICENSED",
+  "main": "electron/main.js",
+  "scripts": {
+    "client": "npm --prefix client run dev",
+    "server": "npm --prefix server run dev",
+    "electron": "cross-env ELECTRON_START_URL=http://localhost:5173 electron .",
+    "electron:wait": "wait-on tcp:5173 tcp:3000 && npm run electron",
+    "dev": "concurrently -k \"npm:server\" \"npm:client\" \"npm:electron:wait\"",
+    "build:client": "npm --prefix client run build",
+    "build": "npm run build:client && electron-builder",
+    "dist": "npm run build",
+    "pack": "electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.vijaykumverma.prajna",
+    "productName": "PRAJNA",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "electron"
+    },
+    "files": [
+      "electron/**/*",
+      "client/dist/**/*",
+      "server/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "electron/main.js"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PRAJNA"
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "cross-env": "^7.0.3",
+    "electron": "^37.2.6",
+    "electron-builder": "^26.15.3",
+    "wait-on": "^8.0.5"
+  }
 }

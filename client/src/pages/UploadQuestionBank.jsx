@@ -1,23 +1,19 @@
 import { useState } from "react";
+import MatrixBackground from "../components/MatrixBackground";
 
 function UploadQuestionBank({ refreshDatabase }) {
 
     const [file, setFile] = useState(null);
-
     const [loading, setLoading] = useState(false);
 
     async function uploadQuestionBank() {
 
         if (!file) {
-
             alert("Please select the Universal Question Bank.");
-
             return;
-
         }
 
         const formData = new FormData();
-
         formData.append("file", file);
 
         setLoading(true);
@@ -51,35 +47,34 @@ function UploadQuestionBank({ refreshDatabase }) {
 
     return (
 
-        <div>
+        <MatrixBackground>
 
-            <h2>Upload Question Bank</h2>
+            <div className="upload-card">
 
-            <br />
+                <h2>
+                    Upload Question Bank
+                </h2>
 
-            <input
-                type="file"
-                accept=".xlsx"
-                onChange={(e) => setFile(e.target.files[0])}
-            />
+                <input
+                    type="file"
+                    accept=".xlsx"
+                    onChange={(e) => setFile(e.target.files[0])}
+                />
 
-            <br />
-            <br />
+                <button
+                    onClick={uploadQuestionBank}
+                    disabled={loading}
+                >
+                    {
+                        loading
+                            ? "Uploading..."
+                            : "Upload Question Bank"
+                    }
+                </button>
 
-            <button
-                onClick={uploadQuestionBank}
-                disabled={loading}
-            >
+            </div>
 
-                {
-                    loading
-                        ? "Uploading..."
-                        : "Upload Question Bank"
-                }
-
-            </button>
-
-        </div>
+        </MatrixBackground>
 
     );
 

@@ -1,0 +1,189 @@
+.matrix-container {
+    position: relative;
+    width: 100%;
+    min-height: 650px;
+    overflow: hidden;
+    background:
+            radial-gradient(circle at top, #0b1b10 0%, #050505 45%, #000000 100%);
+    border-radius: 14px;
+    border: 1px solid #103c18;
+}
+
+.matrix-rain {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.matrix-word {
+    position: absolute;
+    color: #00ff66;
+    font-family: Consolas, Monaco, monospace;
+    font-weight: 600;
+    white-space: nowrap;
+    user-select: none;
+
+    opacity: .18;
+
+    text-shadow:
+            0 0 4px rgba(0,255,80,.5),
+            0 0 10px rgba(0,255,80,.35),
+            0 0 18px rgba(0,255,80,.25);
+
+    animation-name: matrixFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.matrix-word:nth-child(3n){
+    color:#33ff66;
+}
+
+.matrix-word:nth-child(5n){
+    color:#66ff99;
+}
+
+.matrix-word:nth-child(7n){
+    color:#99ff99;
+}
+
+@keyframes matrixFall {
+
+    0%{
+        transform:
+                translateY(-120px)
+                rotate(-8deg);
+
+        opacity:0;
+    }
+
+    8%{
+        opacity:.18;
+    }
+
+    50%{
+        opacity:.30;
+    }
+
+    100%{
+        transform:
+                translateY(820px)
+                rotate(8deg);
+
+        opacity:0;
+    }
+
+}
+
+.upload-panel {
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:10;
+
+}
+
+.upload-card{
+
+    width:650px;
+
+    max-width:90%;
+
+    background:rgba(0,0,0,.82);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid #1d6d2d;
+
+    border-radius:18px;
+
+    padding:45px;
+
+    box-shadow:
+            0 0 30px rgba(0,255,80,.15);
+
+}
+
+.upload-card h2{
+
+    text-align:center;
+
+    color:white;
+
+    margin-bottom:35px;
+
+    font-size:30px;
+
+    letter-spacing:1px;
+
+}
+
+.upload-card input[type=file]{
+
+    width:100%;
+
+    color:white;
+
+    margin-bottom:25px;
+
+}
+
+.upload-card button{
+
+    width:100%;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#00cc55;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.upload-card button:hover{
+
+    background:#00ff66;
+
+    box-shadow:
+            0 0 20px rgba(0,255,80,.5);
+
+}
+
+.upload-card button:disabled{
+
+    opacity:.55;
+
+    cursor:not-allowed;
+
+}
+
+@media (max-width:768px){
+
+    .upload-card{
+
+        padding:30px;
+
+    }
+
+}

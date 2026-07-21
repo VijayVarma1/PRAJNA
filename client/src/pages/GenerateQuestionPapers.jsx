@@ -30,10 +30,10 @@ function GenerateQuestionPapers({
         },
 
         descriptive: {
-            level1: 2,
-            level2: 2,
-            level3: 1,
-            marks: 5
+            level1: 4,
+            level2: 3,
+            level3: 3,
+            marks: 2
         }
 
     });
