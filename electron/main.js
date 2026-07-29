@@ -1,7 +1,10 @@
 const { app, BrowserWindow } = require("electron");
 const path = require("path");
+const { getServerPath } = require("./paths");
+const { startServer, stopServer } = require("./launcher");
 
 function createWindow() {
+
     const win = new BrowserWindow({
         width: 1400,
         height: 900,
@@ -11,8 +14,8 @@ function createWindow() {
         webPreferences: {
             preload: path.join(__dirname, "preload.js"),
             contextIsolation: true,
-            nodeIntegration: false,
-        },
+            nodeIntegration: false
+        }
     });
 
     const startUrl =
@@ -29,10 +32,22 @@ function createWindow() {
         console.error("Failed to load:", code, desc);
     });
 
-    win.webContents.openDevTools();
+    if (!app.isPackaged) {
+        win.webContents.openDevTools();
+    }
 }
 
-app.whenReady().then(createWindow);
+app.whenReady().then(async () => {
+    if (app.isPackaged) {
+        await startServer();
+    }
+
+    createWindow();
+});
+
+app.on("before-quit", () => {
+    stopServer();
+});
 
 app.on("window-all-closed", () => {
     if (process.platform !== "darwin") {

@@ -1,0 +1,18 @@
+{
+  "watch": [
+    "server.js",
+    "routes",
+    "controllers",
+    "utils",
+    "services"
+  ],
+  "ext": "js,json",
+  "ignore": [
+    "storage/**",
+    "uploads/**",
+    "generated/**",
+    "output/**",
+    "temp/**",
+    "node_modules/**"
+  ]
+}
